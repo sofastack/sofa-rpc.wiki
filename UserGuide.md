@@ -1,7 +1,7 @@
-#《用户手册》
-# 编程界面
-## API
 
+#  编程界面
+
+## API
 ### 服务发布
   服务发布过程涉及到三个类 `RegistryConfig` ，`ServerConfig` ，`ProviderConfig` 。
 
