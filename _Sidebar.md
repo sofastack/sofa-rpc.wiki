@@ -1,5 +1,5 @@
 ## Guide
-* Getting Started
+* [Getting Started](./GettingStarted)
     * [API](./Getting-Started-with-API)
     * [SOFA Boot](./Getting-Started-with-SOFA-Boot)
 * [User Guide](./UserGuide)
