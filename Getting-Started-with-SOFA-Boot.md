@@ -1,6 +1,6 @@
 # 快速入门
 
-本文档将演示了如何在SOFABoot环境下应用 SOFARPC 进行服务的发布和引用。 
+本文档将演示了如何在 SOFABoot 环境下应用 SOFARPC 进行服务的发布和引用。 
 
 您可以直接在工程下找到本文档的[示例代码](https://github.com/alipay/sofa-rpc)。
 ## 创建工程
