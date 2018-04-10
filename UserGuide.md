@@ -361,7 +361,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 
 ## RegistryConfig
 | 属性 | 名称 | 默认值 | 备注 | 
-| - | :-: | :-: | :-:|
+| - | :- | :- | :-|
 | protocol | 协议 | zookeeper | 目前支持zookeeper和local |
 | address | 注册中心地址 | | 和index属性必选一个 |
 | index | 指定注册中心寻址服务的地址 | | 和address属性必选一个 |
@@ -373,7 +373,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 
 ## ServerConfig
 | id | Id | 自动生成 | 备注 |
-| - | :-: | :-: | :-:| 
+| - | :- | :- | :-| 
 | protocol | 协议 | bolt | 目前支持bolt，rest，dubbo | 
 | host | 主机 | 0.0.0.0 |  | 
 | port | 端口 | 12200 |  | 
@@ -402,7 +402,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 
 ## ProviderConfig
 | 属性 | 名称 | 默认值 | 备注 |
-| - | :-: | :-: | :-:|
+| - | :- | :- | :-|
 | id | ID | 自动生成 |  | 
 | application | 应用对象 | 空ApplicationConfig |  | 
 | interfaceId | 服务接口（唯一标识元素） |  | 不管是普通调用和返回调用，这里都设置实际的接口类 |
@@ -439,7 +439,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
   
 ## ConsumerConfig
 | 属性 | 名称 | 默认值 | 备注 |
-| - | :-: | :-: | :-:|
+| - | :- | :- | :-|
 | id | ID | 自动生成 |  |
 | application | 应用对象 | 空ApplicationConfig |  |
 | interfaceId | 服务接口（唯一标识元素） |  | 不管是普通调用和返回调用，这里都设置实际的接口类 |
@@ -486,7 +486,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 
 ## MethodConfig
 | 属性 | 名称 | 默认值 | 备注 |
-| - | :-: | :-: | :-:|
+| - | :- | :- | :-|
 | name | 方法名 |  |  |
 | timeout | 调用超时时间 | null |  |
 | retries | 失败后重试次数 | null |  |
@@ -500,7 +500,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 
 ## 预热转发
 | 属性 | 描述 | 默认值 | 备注 |
-| - | :-: | :-: | :-:|
+| - | :- | :- | :- |
 | during | 预热时间 | 0 |  |
 | weightStarting | 预热期转发比例 | 1 | RPC框架内部会在集群中随机 找一台机器以此权重转出 |
 | weightStarted | 预热完成后转发比例 | 0 | 预热结束后将会一直生效 |
@@ -509,7 +509,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 
 ## 自动故障剔除
 | 属性 | 描述 | 默认值 |
-| - | :-: | :-: |
+| - | :- | :- |
 | timeWindow | 时间窗口大小：对统计信息计算的周期。 | 10s |
 | leastWindowCount | 时间窗口内最少调用数：只有在时间窗口内达到了该最低值的数据才会被加入到计算和调控中。 | 10次 |
 | leastWindowExceptionRateMultiple | 时间窗口内异常率与服务平均异常率的降级比值：在对统计信息进行计算的时候，会计算出该服务所有有效调用ip的平均异常率，如果某个ip的异常率大于等于了这个最低比值，则会被降级。 | 6倍 |
