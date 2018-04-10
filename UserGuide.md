@@ -42,7 +42,7 @@ ConsumerConfig<HelloService> consumerConfig = new ConsumerConfig<HelloService>()
 HelloService helloService = consumerConfig.refer();
 ```
 ConsumerConfig 表示服务引用，如上声明了所引用服务的接口和服务注册中心。
-最终通过 refer() 方法将这个服务引用，获取到该服务的远程调用的代理。
+最终通过 refer 方法将这个服务引用，获取到该服务的远程调用的代理。
 
 ## SOFABoot-Starter
 
@@ -359,3 +359,26 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 
 # 配置参考手册
 
+## RegistryConfig
+| 属性 | 名称 | 默认值 | 备注 | 
+| - | :-: | :-: | -:|
+| protocol | 协议 | zookeeper | 目前支持zookeeper和local |
+| address | 注册中心地址 | | 和index属性必选一个 |
+| index | 指定注册中心寻址服务的地址 | | 和address属性必选一个 |
+| register | 是否注册服务 | true |  |
+| subscribe | 是否订阅服务 | true |  |
+| timeout | 调用注册中心超时时间 | 10s |  |
+| connectTimeout | 连接注册中心超时时间 | 20s |  |
+| file | local协议时使用的本地文件位置 | $HOME |  |
+
+## ServerConfig
+| 属性 | 名称 | 默认值 | 备注 | 
+| id | Id | 自动生成 | 备注 | 
+| protocol | 协议 | bolt | 目前支持bolt，rest，dubbo | 
+| host | 主机 | 0.0.0.0 |  | 
+| port | 端口 | 12200 |  | 
+| contextPath | 上下文路径 | / |  | 
+| contextPath | 上下文路径 | / |  | 
+| contextPath | 上下文路径 | / |  | 
+| contextPath | 上下文路径 | / |  | 
+| contextPath | 上下文路径 | / |  | 
