@@ -509,7 +509,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 
 ## 自动故障剔除
 | 属性 | 描述 | 默认值 |
-| - | :-: | :-: | -:|
+| - | :-: | -: |
 | timeWindow | 时间窗口大小：对统计信息计算的周期。 | 10s |
 | leastWindowCount | 时间窗口内最少调用数：只有在时间窗口内达到了该最低值的数据才会被加入到计算和调控中。 | 10次 |
 | leastWindowExceptionRateMultiple | 时间窗口内异常率与服务平均异常率的降级比值：在对统计信息进行计算的时候，会计算出该服务所有有效调用ip的平均异常率，如果某个ip的异常率大于等于了这个最低比值，则会被降级。 | 6倍 |
