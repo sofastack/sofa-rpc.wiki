@@ -11,7 +11,7 @@ RegistryConfig registryConfig = new RegistryConfig()
             .setAddress("127.0.0.1:2181")
 ```
   如上构建了一个最简单可使用的RegistryConfig。声明了服务注册中心的地址和端口是127.0.0.1:2181，协议是Zookeeper。
- 。
+
   2.ServerConfig
 ```java
  ServerConfig serverConfig = new ServerConfig()
@@ -42,7 +42,8 @@ HelloService helloService = consumerConfig.refer();
  如上构建了一个最简单可使用的ConsumerConfig，声明了所引用服务的接口和服务注册中心配置。
  最终通过refer()方法将这个服务引用，获取到该服务的远程调用的代理。
 ## SOFABoot-Starter
-
+### 服务发布
+  
 ### XML
 ### Annotation 
 
