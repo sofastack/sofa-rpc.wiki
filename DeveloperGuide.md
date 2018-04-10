@@ -300,10 +300,10 @@ com.alipay.sofa.rpc.transport.ServerTransport  |服务端长连接实现| |netty
 
 客户端：50个客户端并发请求。
 
-| 协议 | 请求 | 响应 | 服务端 | TPS | 平均RT(ms) | 参考 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| bolt+hessian | 1K String | 1K String | 直接返回 | 10000 | 1.93 | [#62349](http://load.alipay.net/record/trendCharts.htm?recordId=62349) |
-| bolt+hessian | 1K String | 1K String | 直接返回 | 20000 | 4.13 | [#69223](http://load.alipay.net/record/trendCharts.htm?recordId=69223) |
-| bolt+hessian | 1K String | 1K String | 直接返回 | 30000 | 7.32 | [#69231](http://load.alipay.net/record/trendCharts.htm?recordId=69231) |
-| bolt+hessian | 1K String | 1K String | 直接返回 | 40000 | 15.78 | [#69236](http://load.alipay.net/record/trendCharts.htm?recordId=69236) |
-| bolt+hessian | 1K String | 1K String | 直接返回 | 50000(接近极限,错误率3.3%） | 26.51 | [#69238](http://load.alipay.net/record/trendCharts.htm?recordId=69238) |
+| 协议 | 请求 | 响应 | 服务端 | TPS | 平均RT(ms) | 
+| :--- | :--- | :--- | :--- | :--- | :--- | 
+| bolt+hessian | 1K String | 1K String | 直接返回 | 10000 | 1.93 |
+| bolt+hessian | 1K String | 1K String | 直接返回 | 20000 | 4.13 | 
+| bolt+hessian | 1K String | 1K String | 直接返回 | 30000 | 7.32 |
+| bolt+hessian | 1K String | 1K String | 直接返回 | 40000 | 15.78 | 
+| bolt+hessian | 1K String | 1K String | 直接返回 | 50000(接近极限,错误率0.3%） | 26.51 |
