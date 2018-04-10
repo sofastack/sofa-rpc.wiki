@@ -360,6 +360,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 # 配置参考手册
 
 ## RegistryConfig
+
 | 属性 | 名称 | 默认值 | 备注 | 
 | - | :-: | :-: | -:|
 | protocol | 协议 | zookeeper | 目前支持zookeeper和local |
@@ -372,6 +373,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 | file | local协议时使用的本地文件位置 | $HOME |  |
 
 ## ServerConfig
+
 | 属性 | 名称 | 默认值 | 备注 | 
 | id | Id | 自动生成 | 备注 | 
 | protocol | 协议 | bolt | 目前支持bolt，rest，dubbo | 
@@ -401,6 +403,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 | parameters | 额外属性 | | Map<String, String> | 
 
 ## ProviderConfig
+
 | 属性 | 名称 | 默认值 | 备注 |
 | id | ID | 自动生成 |  | 
 | application | 应用对象 | 空ApplicationConfig |  | 
@@ -437,6 +440,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 | parameters | 额外属性 | | Map<String, String> |    
   
 ## ConsumerConfig
+
 | 属性 | 名称 | 默认值 | 备注 |
 | id | ID | 自动生成 |  |
 | application | 应用对象 | 空ApplicationConfig |  |
@@ -483,6 +487,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 | parameters | 额外属性 | | Map<String, String> |
 
 ## MethodConfig
+
 | 属性 | 名称 | 默认值 | 备注 |
 | name | 方法名 |  |  |
 | timeout | 调用超时时间 | null |  |
@@ -496,6 +501,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 | parameters | 额外属性 |  | Map<String, String> |
 
 ## 预热转发
+
 | 属性 | 描述 | 默认值 | 备注 |
 | during | 预热时间 | 0 |  |
 | weightStarting | 预热期转发比例 | 1 | RPC框架内部会在集群中随机 找一台机器以此权重转出 |
@@ -504,6 +510,7 @@ FaultToleranceConfigManager.putAppConfig("appName", faultToleranceConfig);
 | uniqueId | 同 appName 多集群部署的情况下，要区别不同集群可以通过配置此项区分。指定一个自定义的系统变量（例如机房、分组等），保证集群唯一即可。 |  | 注意该uniqueId并不是配置字符串中的uniqueid。在纯RPC环境中，需要手动设置到TransmitConfig中；在SOFABoot 环境中，配置字符串中的uniqueId作为key，SOFA Boot 会通过该key动态从配置文件中读取value作为uniqueid值设置到RPC中。 |
 
 ## 自动故障剔除
+
 | 属性 | 描述 | 默认值 |
 | timeWindow | 时间窗口大小：对统计信息计算的周期。 | 10s |
 | leastWindowCount | 时间窗口内最少调用数：只有在时间窗口内达到了该最低值的数据才会被加入到计算和调控中。 | 10次 |
