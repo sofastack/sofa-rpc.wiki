@@ -1,12 +1,7 @@
-
-
 #《用户手册》
 # 编程界面
 ## API
-参见：https://github.com/alipay/sofa-boot/tree/master/sofaboot-samples/sofaboot-sample-with-rpc
-
 ## SOFABoot-Starter
-
 ### XML
 ### Annotation 
 
