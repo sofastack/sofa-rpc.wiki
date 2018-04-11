@@ -1,17 +1,17 @@
-## Guide
-* [Getting Started](./GettingStarted)
+## 指南
+* [快速开始](./GettingStarted)
     * [API](./Getting-Started-with-API)
     * [SOFA Boot](./Getting-Started-with-SOFA-Boot)
-* [User Guide](./UserGuide)
-* [Developer Guide](./DeveloperGuide)
+* [用户手册](./UserGuide)
+* [开发者手册](./DeveloperGuide)
 
-## Communication
-* [FAQ](./FAQ)
-* [How to contributing](./Contributing)
-* [Submit an issue](../issues/new)
-* [Open a pull request](../compare)
+## 交流
+* [常见问题](./FAQ)
+* [参与贡献](./Contributing)
+* [提交Issue](../issues/new)
+* [提交PR](../compare)
 
-## Information
-* [Release Notes](./ReleaseNotes)
-* [Road Map](./RoadMap)
+## 信息
+* [发布历史](./ReleaseNotes)
+* [发展路线](./RoadMap)
 
