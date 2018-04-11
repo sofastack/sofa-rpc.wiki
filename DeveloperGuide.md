@@ -88,10 +88,10 @@ registry |       |注册中心实现模块|实现注册中心，例如zk等| cor
 
 ### 常量
 - 全局的基本常量在 `RpcConstants` 中。例如：
-	- 调用方式 sync oneway 
-  	- 协议 bolt/grpc、 序列化 hessian/java/protobuf   
-  	- 上下文的key
-  	- 等等。
+    - 调用方式 sync oneway 
+    - 协议 bolt/grpc、 序列化 hessian/java/protobuf   
+    - 上下文的key
+    - 等等。
 - 如果扩展实现自身的常量，请自行维护。
 	- 例如 BOLT 协议的常量。
 		- SERIALIZE_CODE_HESSIAN = 1
@@ -243,7 +243,7 @@ Person person = ExtensionLoaderFactory.getExtensionLoader(Person.class).getExten
 目前已有的扩展点如下：
 
 接口名|中文名|备注|内置实现
----------------------------------:|:-------|:-----------------------|:-----
+:---------------------------------|:-------|:-----------------------|:-----
 com.alipay.sofa.rpc.client.Client              |客户端    | |Failover、Failfast
 com.alipay.sofa.rpc.client.ConnectionHolder    |连接管理器 | |AllConnect（全部连接）
 com.alipay.sofa.rpc.client.AddressHolder       |地址管理器 | |单组、多组

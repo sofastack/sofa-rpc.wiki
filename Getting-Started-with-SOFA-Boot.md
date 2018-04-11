@@ -2,7 +2,7 @@
 
 本文档将演示了如何在 SOFABoot 环境下应用 SOFARPC 进行服务的发布和引用。 
 
-您可以直接在工程下找到本文档的[示例代码](https://github.com/alipay/sofa-rpc)。
+您可以直接在工程下找到本文档的[示例代码](https://github.com/alipay/sofa-boot)。
 ## 创建工程
 1. 环境准备。SOFABoot 需要 JDK7 或者 JDK8 ，需要采用 Apache Maven 2.2.5 或者以上的版本来编译。
 2. 工程构建。SOFABoot 构建在 Spring Boot 之上。因此可以使用 [Spring Boot 的工程生成工具 ](http://start.spring.io/)来生成一个标准的Spring Boot 工程。
@@ -50,15 +50,15 @@
 @Consumes("application/json;charset=UTF-8")
 @Produces("application/json;charset=UTF-8")
 public interface PersonService {
-
     @GET
     @Path("/sayName/{string}")
     String sayName(@PathParam("string") String string);
 
 }
+```
 
+```java
 public class PersonServiceImpl implements PersonService {
-
     @Override
     public String sayName(String string) {
         return "hi " + string + "!";
@@ -88,14 +88,11 @@ public class PersonServiceImpl implements PersonService {
 @SpringBootApplication
 @ImportResource({ "classpath*:rpc-starter-example.xml" })
 public class SofaBootRpcDemoApplication {
-
-      ApplicationContext applicationContext = SpringApplication.run(SofaBootRpcDemoApplication.class, args);
-
-      PersonService personBolt = (PersonService) applicationContext.getBean("personReferenceBolt");
-
-      System.out.println(personBolt.sayName("bolt"));
-    
-
+    public static void main(String[] args) {
+        ApplicationContext applicationContext = SpringApplication.run(SofaBootRpcDemoApplication.class, args);
+        PersonService personBolt = (PersonService) applicationContext.getBean("personReferenceBolt");
+        System.out.println(personBolt.sayName("bolt"));
+    }
 }
 ```
   打印结果如下：
