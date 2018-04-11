@@ -15,6 +15,7 @@ threadPool.setQueueSize(200);
 UserThreadPoolManager.registerUserThread("com.alipay.sofa.rpc.quickstart.HelloService", threadPool);
 ```
 如上为 HelloService 服务设置了一个自定义线程池。
+
 在 SOFABoot 中如下使用：
 ```xml
 <bean id="customExcutor" class="com.alipay.sofa.rpc.server.UserThreadPool" init-method="init">
