@@ -3,9 +3,10 @@
     * [API](./Getting-Started-with-API)
     * [SOFA Boot](./Getting-Started-with-SOFA-Boot)
 * [用户手册](./UserGuide)
-    * [编程界面](./编程界面)
-    * [功能特性](./功能特性)
-    * [配置参考手册](./配置参考手册)
+    * [编程界面](./Programming)
+    * [基本特性](./Features)
+    * [高级特性](./AdvancedFeatures)
+    * [配置参考手册](./Configuration)
 * [开发者手册](./DeveloperGuide)
 
 ## 交流
