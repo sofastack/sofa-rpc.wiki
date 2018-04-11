@@ -1,3 +1,7 @@
+## 信息
+* [发布历史](./ReleaseNotes)
+* [发展路线](./RoadMap)
+
 ## 指南
 * [快速开始](./GettingStarted)
     * [API](./Getting-Started-with-API)
@@ -15,7 +19,5 @@
 * [提交Issue](../issues/new)
 * [提交PR](../compare)
 
-## 信息
-* [发布历史](./ReleaseNotes)
-* [发展路线](./RoadMap)
+
 
