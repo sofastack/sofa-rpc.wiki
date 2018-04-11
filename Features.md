@@ -1,7 +1,7 @@
 # 基本特性
 
-## 服务发布
-服务发布如上编程界面所示。其中一些特性如下：
+## 服务发布/服务引用
+服务发布与引用如前文编程界面所示。其中一些特性如下：
 
 * 同一服务发布多种协议
 如下构建多个 ServerConfig 设置给 ProviderConfig 。在 SOFABoot 环境中配置多个 binding 即可。
@@ -40,51 +40,26 @@ List<MethodConfig> methodConfigs = new ArrayList<MethodConfig>();
 methodConfigs.add(methodConfigA);
 methodConfigs.add(methodConfigB);
         
-providerConfig.setMethods(methodConfigs);
+providerConfig.setMethods(methodConfigs);  //服务端设置
+consumerConfig.setMethods(methodConfigs);  //客户端设置
 ```
-在 SOFABoot 环境中如下设置：
+* 在 SOFABoot 环境中设置参数：
 ```xml
-<sofa:reference id="personReferenceBolt" interface="com.alipay.sofa.boot.examples.demo.rpc.bean.PersonService" local-first="false">
+<sofa:reference id="personReferenceBolt" interface="com.alipay.sofa.boot.examples.demo.rpc.bean.PersonService">
     <sofa:binding.bolt>
         <sofa:global-attrs timeout="3000" address-wait-time="2000"/>  <!-- 调用超时；地址等待时间。 -->
         <sofa:route target-url="127.0.0.1:22000"/>  <!-- 直连地址 -->
         <sofa:method name="sayName" timeout="3000"/> <!-- 方法级别配置 -->
     </sofa:binding.bolt>
 </sofa:reference>
-```
 
-## 服务引用
-服务发布如上编程界面所示，参数和注册中心设置等同服务发布类似。需要注意的是一个服务引用只能使用一种协议。服务引用提供了多种调用方式：
-
-| 调用方式  | 类型 | 说明                                                             |
-|:---------|:----|:-----------------------------------------------------------------|
-| sync     | 同步 | 默认调用方式。                                                     |
-| future   | 异步 | 调用后，消费方马上返回，当消费方需要结果的时候，需要消费方主动去获取数据。 |
-| callback | 异步 | 消费方提供一个回调接口，当提供方返回后， SOFA-RPC 会执行回调接口。       |
-| oneway   | 异步 | 消费方发送请求后，直接返回，忽略提供方的处理结果。                      |
-
-API使用方式如下。
-```java
-ConsumerConfig<HelloService> consumer = new ConsumerConfig<HelloService>()    
-            .setInterfaceId(HelloService.class.getName()) 
-            .setRegistry(registryConfig)   
-            .setInvokeType(RpcConstants.INVOKER_TYPE_FUTURE)
-HelloService helloService = consumer.refer();
-helloService.sayHello("xxx", 22);
-
-String result = (String)SofaResponseFuture.getResponse(0,true);
-```
-通过 setInvokeType 指定调用方式为 future 方式，发起调用后通过 SofaResponseFuture.getResponse(0,true) 获得调用结果。第一个参数是获取结果的超时时间，第二个参数表示是否清除线程上下文中的结果。
-SOFABoot 环境下使用方式如下：
-```xml
-<bean id="callback" class="xxx"/>
-<sofa:reference id="sampleFacadeReferenceBolt" interface="com.alipay.sofa.rpc.bean.SampleFacade" local-first="false">
+<sofa:service ref="sampleFacadeImpl" interface="com.alipay.sofa.rpc.bean.SampleFacade">
     <sofa:binding.bolt>
-        <sofa:global-attrs type="callback" callback-ref="callback"/>
+        <sofa:global-attrs timeout="3000"/>
+        <sofa:method name="sayName" timeout="2000"/>
     </sofa:binding.bolt>
-</sofa:reference>
+</sofa:service>
 ```
-通过 callback-ref 设置了回调类。回调类需要实现 com.alipay.sofa.rpc.core.invoke.SofaResponseCallback 。
 
 ## 直连调用
 SOFARPC 支持指定地址进行调用的场景。使用方式如下，设置直连地址即可。
@@ -96,16 +71,179 @@ ConsumerConfig<HelloService> consumer = new ConsumerConfig<HelloService>()
 ```
 
 ## 调用方式
+SOFARPC 提供了多种调用方式满足不同的场景。
 
 ### 同步
+同步调用方式，客户端发起调用后会等待服务端返回结果再进行后续的操作。这是 SOFARPC 的默认调用方式，无需进行任何设置即可。
 
 ### 异步
-
-### 单向
+客户端发起调用后不会等到服务端的结果，继续执行后面的业务逻辑。服务端返回的结果会被 SOFARPC 缓存，当客户端需要结果的时候，需要主动获取。
+API 方式如下：
+```java
+ConsumerConfig<HelloService> consumer = new ConsumerConfig<HelloService>()
+            .setInterfaceId(HelloService.class.getName())
+            .setInvokeType(RpcConstants.INVOKER_TYPE_FUTURE);
+```
+在 SOFABoot 中如下配置：
+```xml
+<sofa:reference id="sampleFacadeReferenceBolt" interface="com.alipay.sofa.rpc.bean.SampleFacade" >
+    <sofa:binding.bolt>
+        <sofa:global-attrs type="future"/>
+    </sofa:binding.bolt>
+</sofa:reference>
+```
+如上设置为异步调用的方式。
+获取结果有两种方式：
+* 直接获取结果。
+第一个参数是获取结果的超时时间，第二个参数表示是否清除线程上下文中的结果。
+```java
+String result = (String)SofaResponseFuture.getResponse(0,true);
+```
+* 获取原生Futrue
+该种方式会获取jdk原生的Future，参数表示是否清除线程上下文中的结果。
+```java
+Future future = SofaResponseFuture.getFuture(true);
+```
+在 SOFABoot 中如下配置：
+```xml
+<bean id="callback" class="xxx.xxx.sofaResponseCallbackImpl"/>
+<sofa:reference id="sampleFacadeReferenceBolt" interface="com.alipay.sofa.rpc.bean.SampleFacade" local-first="false">
+    <sofa:binding.bolt>
+        <sofa:global-attrs type="future"/>
+    </sofa:binding.bolt>
+</sofa:reference>
+```
 
 ### 回调
+客户端提前设置一个回调实现类，在发起调用后不会等待结果。 SOFA-RPC 在获取到服务端的接口后会自动执行该回调实现。
+客户端回调类需要实现 `com.alipay.sofa.rpc.core.invoke.SofaResponseCallback` 接口
+API 方式如下：
+```java
+SofaResponseCallback sofaResponseCallbackImpl = new SofaResponseCallbackImpl();
+
+ConsumerConfig<HelloService> consumer = new ConsumerConfig<HelloService>()
+            .setInterfaceId(HelloService.class.getName())
+            .setInvokeType(RpcConstants.INVOKER_TYPE_CALLBACK)
+            .setOnReturn(sofaResponseCallbackImpl)
+```
+这是服务级别的设置，也可以进行调用级别的设置。
+```java
+RpcInvokeContext.getContext().setResponseCallback(sofaResponseCallbackImpl);
+```
+在 SOFABoot 中如下配置：
+```xml
+<bean id="callback" class="xxx.xxx.sofaResponseCallbackImpl"/>
+<sofa:reference id="sampleFacadeReferenceBolt" interface="com.alipay.sofa.rpc.bean.SampleFacade" local-first="false">
+    <sofa:binding.bolt>
+        <sofa:global-attrs type="callback" callback-ref="callback"/>
+    </sofa:binding.bolt>
+</sofa:reference>
+```
+
+### 单向
+客户端发送请求后不会等待服务端返回的结果，并且会忽略服务端的处理结果。
+API 方式如下：
+```java
+ConsumerConfig<HelloService> consumer = new ConsumerConfig<HelloService>()
+            .setInterfaceId(HelloService.class.getName())
+            .setInvokeType(RpcConstants.INVOKER_TYPE_ONEWAY);
+```
+在 SOFABoot 中如下配置：
+```xml
+<bean id="callback" class="xxx"/>
+<sofa:reference id="sampleFacadeReferenceBolt" interface="com.alipay.sofa.rpc.bean.SampleFacade" local-first="false">
+    <sofa:binding.bolt>
+        <sofa:global-attrs type="oneway"/>
+    </sofa:binding.bolt>
+</sofa:reference>
+```
 
 ### 泛化
+客户端在不需要依赖服务端的接口情况下就能够发起调用。
+```java
+ConsumerConfig<GenericService> consumerConfig = new ConsumerConfig<GenericService>()
+           .setInterfaceId("com.alipay.sofa.rpc.quickstart.HelloService")
+           .setGeneric(true);
+GenericService testService = consumerConfig.refer();
+
+String result = (String) testService.$invoke("sayHello", new String[] { "java.lang.String" },new Object[] { "1111" });
+```
+如上通过 setGeneric 设置该服务为泛化服务，设置服务方的接口名。以 GenericService 作为泛化服务，通过 GenericService 就能够发起泛化调用了。发起调用时，需要传入方法名，方法类型，方法参数。
+
+如果参数或者返回结果在客户端也需要泛化表示。可以通过 GenericObject 来实现。
+```java
+GenericObject param = new GenericObject("com.alipay.sofa.rpc.invoke.generic.TestObj");
+              
+genericObject.putField("str", "xxxx");
+genericObject.putField("num", 222);
+
+GenericObject result = (GenericObject) testService.$genericInvoke("echoObj",
+                    new String[] { "com.alipay.sofa.rpc.invoke.generic.TestObj" },
+                    new Object[] { param });
+
+String str = result.getField("str");
+String num = result.getField("num");
+```
+如上就能获得序列化结果。完整的泛化调用方式使用说明如下：
+```java
+/**
+* Java Bean
+*/
+public class People {
+    private String name;
+    private int    age;
+    
+    // getters and setters
+}
+
+
+/**
+ * 服务方提供的接口
+ */
+interface SampleService {
+   String hello(String arg);
+   People hello(People people);
+   String[] hello(String[] args);
+}
+
+/**
+ * 客户端
+ */
+public class ConsumerClass {
+   GenericService genericService;
+
+   public void do() {
+      // 1. $invoke仅支持方法参数类型在当前应用的 ClassLoader 中存在的情况
+      genericService.$invoke("hello", new String[]{ String.class.getName() }, "I'm an arg");
+      
+      // 2. $genericInvoke支持方法参数类型在当前应用的 ClassLoader 中不存在的情况。
+      // 2.1 构造参数
+      GenericObject genericObject = new GenericObject("com.alipay.sofa.rpc.test.generic.bean.People"); // 构造函数中指定全路径类名
+      genericObject.putField("name", "Lilei"); // 调用putField，指定field值
+      genericObject.putField("age", 15);
+      
+      // 2.2 进行调用，不指定返回类型，返回结果类型为GenericObject
+      Object obj = genericService.$genericInvoke("hello", new String[]{"com.alipay.sofa.rpc.test.generic.bean.People"}, new Object[] { genericObject });
+      Assert.assertTrue(obj.getClass == GenericObject.class);
+      
+      // 2.3 进行调用，指定返回类型
+      People people = genericService.$genericInvoke("hello", new String[]{"com.alipay.sofa.rpc.test.generic.bean.People"}, new Object[] { genericObject }, People.class);
+	  
+      // 2.4 进行调用，参数类型是数组类型
+      String[] result = (String[]) proxy.$genericInvoke("hello", new String[]{new String[0].getClass().getName()}, new Object[]{ new String[]{"args"} });
+			
+      // 2.5 进行调用，指定返回类型，并同时指定targetZone为RZ00B
+      AlipayGenericContext rz00BGenericContext = new AlipayGenericContext();
+      rz00BGenericContext.setTargetZone("RZ00B");
+      People people = genericService.$genericInvoke("hello", new String[]{"com.alipay.sofa.rpc.test.generic.bean.People"}, new Object[] { genericObject }, People.class, rz00BGenericContext);
+			
+      // 2.6 进行调用，指定返回类型，并同时指定uid为33
+      AlipayGenericContext uid33GenericContext = new AlipayGenericContext();
+      uid33GenericContext.setUid("33");
+      People people = genericService.$genericInvoke("hello", new String[]{"com.alipay.sofa.rpc.test.generic.bean.People"}, new Object[] { genericObject }, People.class, uid33GenericContext);
+}
+```
+
 
 ## 负载均衡
 SOFARPC 提供多种负载均衡算法，目前支持以下五种：
