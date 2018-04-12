@@ -19,5 +19,7 @@
 * [提交Issue](../issues/new)
 * [提交PR](../compare)
 
+## 其它
+* [版权说明](./Notes)
 
 
