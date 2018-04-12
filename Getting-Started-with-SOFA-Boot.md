@@ -76,9 +76,7 @@ public class PersonServiceImpl implements PersonService {
 ```
 ## 客户端引用服务
   在 xml 文件中编写如下配置。Spring 上下文刷新时，SOFABoot 会生成一个RPC的代理 bean，即 personReferenceBolt 。这样就可以直接在代码中使用该 bean 进行远程调用了。
- 这里要特别说明的是在该配置中你看到了一个服务级别的属性 local-first=false 。该属性会使得当前服务在发起调用时，不会优先调用本地发布的服务。默认为 true 。因为该示例工程发布服务和引用服务都是在同一 jvm 上，因此这里将该属性设为 false 以发起网络调用。
-```xml
-<sofa:reference id="personReferenceBolt" interface="com.alipay.sofa.boot.examples.demo.rpc.bean.PersonService" local-first="false">
+<sofa:reference id="personReferenceBolt" interface="com.alipay.sofa.boot.examples.demo.rpc.bean.PersonService">
      <sofa:binding.bolt/>
 </sofa:reference>
 ```
