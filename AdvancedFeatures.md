@@ -43,55 +43,6 @@ RpcInvokeContext.getContext().getAllRequestBaggage("key_request");
 RpcInvokeContext.getContext().getAllRequestBaggage("key_response");
 ```
 
-## 预热转发
-该功能提供服务端机器将接收到的流量转发给同集群内其它机器的能力。该功能常被用于集群内少数机器的启动场景。服务端处于刚刚启动完成的时间段内，此时如果有大量流量进入导致在短时间触发多次 FULL GC ， CPU 暴涨。因此可以利用服务端流量转发的功能在短时间内进行预热，然后再接收正常的流量比重。
-该功能使用方式如下:
-
-1.创建转发器。
-```java
-IpTransmitLauncher transmitLauncher = (IpTransmitLauncher) TransmitLauncherFactory.getTransmitLauncher("ip");
-```
-
-2.定义转发所使用的服务注册中心，并设置给转发器。
-```java
-RegistryConfig registryConfig = new RegistryConfig()
-            .setProtocol("zookeeper")    
-            .setAddress("11.166.1.35:2181");
-ipTransmitLauncher.setRegistry(transmitRegistry);
-```
-
-3.解析转发方式的配置，并加载给转发器。
-```java
-String rule = "weightStarting:1,during:2,weightStarted:0,address:127.0.0.1,uniqueId:core_unique";
-TransmitConfig config = TransmitConfigHelper.parseTransmitConfig(appName, rule);
-ipTransmitLauncher.load(appName, config);
-```
-
-4.开启流量转发。
-```java
-ipTransmitLauncher.startTransmit(appName);
-```
-
-其中转发方式的配置分为两种：
-
-1.所有流量都转发到该地址。
-```
-core_proxy_url=127.0.0.1
-```
-
-2.按照指定比例和指定预热期进行流量的转发。
-```
-weightStarting:0.7,during:120,weightStarted:0.2,address:127.0.0.1
-```
-
-如上，该应用的预热期为 120s ,在预期热内会将70%的流量转发到集群中其它机器上，在预热完成后会将 20% 的流量转发到 127.0.0.1 地址上。
-在 SOFABoot 环境中使用预热转发就很简单了，不再需要进行 SOFA-RPC 的一系列 API 调用，直接在 application.properties 中配置即可。
-```
-core_proxy_url=weightStarting:0.7,during:120,weightStarted:0.2,address:127.0.0.1,uniqueId:core_unique
-core_unique=AAA
-```
-这里需要注意的是第一个配置中的uniqueId:core_unique，SOFABoot 在加载配置时，会以core_unique作为key再从配置中读取对应的value，也就是说，第二个配置中的AAA才是真正的uniqueId值。
-
 ## 预热权重
 预热权重功能让客户端机器能够根据服务端的相应权重进行流量的分发。该功能也常被用于集群内少数机器的启动场景。利用流量权重功能在短时间内对服务端机器进行预热，然后再接收正常的流量比重。
 运行机制如下：
