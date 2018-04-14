@@ -106,8 +106,7 @@ Future future = SofaResponseFuture.getFuture(true);
 ```
 在 SOFABoot 中如下配置：
 ```xml
-<bean id="callback" class="xxx.xxx.sofaResponseCallbackImpl"/>
-<sofa:reference id="sampleFacadeReferenceBolt" interface="com.alipay.sofa.rpc.bean.SampleFacade" local-first="false">
+<sofa:reference id="sampleFacadeReferenceBolt" interface="com.alipay.sofa.rpc.bean.SampleFacade">
     <sofa:binding.bolt>
         <sofa:global-attrs type="future"/>
     </sofa:binding.bolt>
@@ -133,7 +132,7 @@ RpcInvokeContext.getContext().setResponseCallback(sofaResponseCallbackImpl);
 在 SOFABoot 中如下配置：
 ```xml
 <bean id="callback" class="xxx.xxx.sofaResponseCallbackImpl"/>
-<sofa:reference id="sampleFacadeReferenceBolt" interface="com.alipay.sofa.rpc.bean.SampleFacade" local-first="false">
+<sofa:reference id="sampleFacadeReferenceBolt" interface="com.alipay.sofa.rpc.bean.SampleFacade">
     <sofa:binding.bolt>
         <sofa:global-attrs type="callback" callback-ref="callback"/>
     </sofa:binding.bolt>
