@@ -70,6 +70,7 @@ public class HelloSyncServiceImpl implements HelloSyncService {
 ```
 ## 客户端引用服务
   在 xml 文件中编写如下配置。Spring 上下文刷新时，SOFABoot 会生成一个RPC的代理 bean，即 personReferenceBolt 。这样就可以直接在代码中使用该 bean 进行远程调用了。
+```xml
 <sofa:reference id="helloSyncServiceReference" interface="com.alipay.sofa.rpc.samples.invoke.HelloSyncService">
     <sofa:binding.bolt/>
 </sofa:reference>
