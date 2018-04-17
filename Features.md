@@ -230,17 +230,6 @@ public class ConsumerClass {
 	  
       // 2.4 进行调用，参数类型是数组类型
       String[] result = (String[]) proxy.$genericInvoke("hello", new String[]{new String[0].getClass().getName()}, new Object[]{ new String[]{"args"} });
-			
-      // 2.5 进行调用，指定返回类型，并同时指定targetZone为RZ00B
-      AlipayGenericContext rz00BGenericContext = new AlipayGenericContext();
-      rz00BGenericContext.setTargetZone("RZ00B");
-      People people = genericService.$genericInvoke("hello", new String[]{"com.alipay.sofa.rpc.test.generic.bean.People"}, new Object[] { genericObject }, People.class, rz00BGenericContext);
-			
-      // 2.6 进行调用，指定返回类型，并同时指定uid为33
-      AlipayGenericContext uid33GenericContext = new AlipayGenericContext();
-      uid33GenericContext.setUid("33");
-      People people = genericService.$genericInvoke("hello", new String[]{"com.alipay.sofa.rpc.test.generic.bean.People"}, new Object[] { genericObject }, People.class, uid33GenericContext);
-}
 ```
 
 
