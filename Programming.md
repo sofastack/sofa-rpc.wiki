@@ -42,7 +42,7 @@ ConsumerConfig 表示服务引用，如上声明了所引用服务的接口和�
 最终通过 refer 方法将这个服务引用，获取到该服务的远程调用的代理。
 
 # SOFABoot
-
+具体方式见 [sofa-boot-starter 用户手册](https://github.com/alipay/sofa-rpc-boot-projects/wiki/UserGuide)
 ### XML
 在xml方式中发布和引用服务的方式如下。 sofa:service 元素表示发布服务， sofa:reference 元素表示引用服务。 sofa:binding 表示服务发布或引用的协议。
 ```xml
