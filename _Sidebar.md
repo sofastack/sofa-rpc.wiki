@@ -1,6 +1,6 @@
 ## 信息
 * [发布历史](./ReleaseNotes)
-* [发展路线](./RoadMap)
+* [发展路线](./RoadMap) ♨️ 任务认领
 * [常见问题](./FAQ)
 
 ## 指南
@@ -22,5 +22,5 @@
 ## 其它
 * [版权说明](./NOTICE)
 
-![image.png | left | 748x404](./resources/wx_1.png)
+![加好友回复"SOFA"进群](./resources/wx_1.png)
 
