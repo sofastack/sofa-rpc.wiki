@@ -22,4 +22,5 @@
 ## 其它
 * [版权说明](./NOTICE)
 
+![image.png | left | 748x404](./resources/wx_1.png)
 
