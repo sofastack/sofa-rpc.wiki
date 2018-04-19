@@ -1,5 +1,6 @@
 # 基本特性
 
+其中关于 SOFABoot 环境下的使用方式具体可见 [sofa-boot-starter 用户手册](https://github.com/alipay/sofa-rpc-boot-projects/wiki/UserGuide)
 ## 服务发布/服务引用
 服务发布与引用如前文编程界面所示。其中一些特性如下：
 
