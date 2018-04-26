@@ -18,13 +18,13 @@
 | 代码 | eureka注册中心实现 |   中   | [@liufeiit](https://github.com/liufeiit)<br>2018-4 |            |     | [#52](https://github.com/alipay/sofa-rpc/issues/52)        | 
 | 代码 | HTTP/2协议支持     |   高   | [@ujjboy](https://github.com/ujjboy)<br>2018-4   |   2018-6   | 20% | [#25](https://github.com/alipay/sofa-rpc/issues/25) |
 | 代码 | gRPC 支持         |   高   |                  |            |     |         | 
-| 代码 | SkyWalking 支持   |   高   |                  |            |     | [#33](https://github.com/alipay/sofa-rpc/issues/33)  | 
+| 代码 | SkyWalking 支持   |   中   |                  |            |     | [#33](https://github.com/alipay/sofa-rpc/issues/33)  | 
+| 代码 | CXF 协议          |   高   |                  |            |     |         | 
 
 ## 版本迭代计划
 ### v5.4.0
 - 增加对 Lookout 的支持。
 - 增加对 Tracer 的支持。
-- 增加对 CXF 协议的支持。
 - 增加对 HTTP/2 协议的支持。
 - 增加对 TLS 安全的支持。
 - 增加 Bolt 协议下的版本协商机制和 CRC 校验。
