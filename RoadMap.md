@@ -12,14 +12,14 @@
 | 类型 | 任务              | 困难度 | 认领人及时间      | 计划完成时间 | 进度 | 相关Issue |
 |:----|:------------------|:-----:|:------------------|:------------|:----|:--------:|
 | 文档 | 文档翻译           |   低   |                 |            |     |         | 
-| 代码 | 弹性长连接管理方式  |   低  |                  |            |     |         | 
+| 代码 | 弹性长连接管理方式  |   低  |                  |            |     | [#56](https://github.com/alipay/sofa-rpc/issues/56) | 
 | 代码 | Consul注册中心实现 |   中   | [@Moriadry](https://github.com/Moriadry)<br>2018-4 |            |     | [#54](https://github.com/alipay/sofa-rpc/issues/54)   | 
 | 代码 | etcd注册中心实现   |   中   |                  |            |     |         | 
 | 代码 | eureka注册中心实现 |   中   | [@liufeiit](https://github.com/liufeiit)<br>2018-4 |            |     | [#52](https://github.com/alipay/sofa-rpc/issues/52)        | 
 | 代码 | HTTP/2协议支持     |   高   | [@ujjboy](https://github.com/ujjboy)<br>2018-4   |   2018-6   | 20% | [#25](https://github.com/alipay/sofa-rpc/issues/25) |
-| 代码 | gRPC 支持         |   高   |                  |            |     |         | 
+| 代码 | gRPC 支持         |   高   |                  |            |     | [#57](https://github.com/alipay/sofa-rpc/issues/57) | 
 | 代码 | SkyWalking 支持   |   中   |                  |            |     | [#33](https://github.com/alipay/sofa-rpc/issues/33)  | 
-| 代码 | CXF 协议          |   高   |                  |            |     |         | 
+| 代码 | CXF 协议          |   高   |                  |            |     | [#58](https://github.com/alipay/sofa-rpc/issues/58)  | 
 
 ## 版本迭代计划
 ### v5.4.0
