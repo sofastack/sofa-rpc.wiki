@@ -22,7 +22,7 @@
 ```
 
 * 同一服务注册多个注册中心。
-如下构建多个多个 RegistryConfig 设置给 ProviderConfig 。
+如下构建多个 RegistryConfig 设置给 ProviderConfig 。
 ```java
 List<RegistryConfig> registryConfigs = new ArrayList<RegistryConfig>();
 registryConfigs.add(registryA);
