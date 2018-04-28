@@ -18,6 +18,10 @@
         * [自定义过滤器](./Custom-Filter)
         * [自定义路由寻址](./Custom-Router)
     * [高级特性](./AdvancedFeatures)
+        * [自定义线程池](./Custom-ThreadPool)
+        * [链路数据透传](./Invoke-Chain-Pass-Data)
+        * [预热权重](./Provider-Warmup-Weight)
+        * [自动故障剔除](./Fault-Tolerance)
     * [配置参考手册](./Configuration)
 * [开发者手册](./DeveloperGuide)
 
