@@ -5,8 +5,8 @@
 
 ## 指南
 * [快速开始](./GettingStarted)
-    * [SOFARPC](./Getting-Started-with-RPC)
-    * [SOFABoot](./Getting-Started-with-SOFA-Boot)
+    * [SOFARPC 方式](./Getting-Started-With-RPC)
+    * [SOFABoot 方式](./Getting-Started-With-SOFA-Boot)
 * [用户手册](./UserGuide)
     * [编程界面](./Programming)
         * [使用 SOFARPC](./Programing-RPC)
