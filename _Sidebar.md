@@ -5,8 +5,8 @@
 
 ## 指南
 * [快速开始](./GettingStarted)
-    * [API](./Getting-Started-with-API)
-    * [SOFA Boot](./Getting-Started-with-SOFA-Boot)
+    * [SOFARPC](./Getting-Started-with-RPC)
+    * [SOFABoot](./Getting-Started-with-SOFA-Boot)
 * [用户手册](./UserGuide)
     * [编程界面](./Programming)
     * [基本特性](./Features)
