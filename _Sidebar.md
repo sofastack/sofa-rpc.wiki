@@ -9,6 +9,8 @@
     * [SOFABoot](./Getting-Started-with-SOFA-Boot)
 * [用户手册](./UserGuide)
     * [编程界面](./Programming)
+        * [使用 SOFARPC](./Programing-RPC)
+        * [使用 SOFABoot](./Programing-SOFA-BOOT)
     * [基本特性](./Features)
         * [服务发布/服务引用](./Publish-And-Reference)
         * [直连调用](./Peer-To-Peer)
@@ -23,6 +25,13 @@
         * [预热权重](./Provider-Warmup-Weight)
         * [自动故障剔除](./Fault-Tolerance)
     * [配置参考手册](./Configuration)
+        * [服务发布方配置](./Configuration-Provider)
+        * [服务消费方配置](./Configuration-Consumer)
+        * [服务器配置](./Configuration-Server)
+        * [注册中心配置](./Configuration-Registry)
+        * [方法配置](./Configuration-Method)
+        * [预热转发配置](./Configuration-Warmup)
+        * [自动故障剔除配置](./Configuration-Fault-Tolerance)
 * [开发者手册](./DeveloperGuide)
 
 ## 交流
