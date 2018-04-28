@@ -33,6 +33,13 @@
         * [预热转发配置](./Configuration-Warmup)
         * [自动故障剔除配置](./Configuration-Fault-Tolerance)
 * [开发者手册](./DeveloperGuide)
+    * [如何编译](./How-To-Build)
+    * [架构介绍](./Structure-Intro)
+    * [调用流程](./Client-Invoke-Flow)
+    * [基础模型](./Common-Model)
+    * [扩展点设计](./Extension-Loader)
+    * [版本发布](./Version-Release)
+    * [测试](./Test)
 
 ## 交流
 * [参与贡献](./Contributing)
