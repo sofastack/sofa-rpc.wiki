@@ -6,6 +6,6 @@
 RpcInvokeContext.getContext().putRequestBaggage("key_request","value_request");
 RpcInvokeContext.getContext().putResponseBaggage("key_response","value_response");
 
-RpcInvokeContext.getContext().getAllRequestBaggage("key_request");
-RpcInvokeContext.getContext().getAllRequestBaggage("key_response");
+String requestValue=RpcInvokeContext.getContext().getRequestBaggage("key_request");
+String responseValue=RpcInvokeContext.getContext().getResponseBaggage("key_response");
 ```
