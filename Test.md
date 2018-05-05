@@ -10,7 +10,7 @@
 如果还依赖了第三方服务端（例如Zookeeper），请放到 `test-intergrated-3rd` 模块中。
 
 ## 性能测试
-关闭了一下默认开启项目：  
+关闭了以下默认开启项目：  
 `-Dcontext.attachment.enable=false -Dserialize.blacklist.enable=false -Ddefault.tracer= -Dlogger.impl=com.alipay.sofa.rpc.log.SLF4JLoggerImpl -Dmultiple.classloader.enable=false -Devent.bus.enable=false`
 
 我们对 BOLT+hessian 进行了压测。
