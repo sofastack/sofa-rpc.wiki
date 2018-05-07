@@ -8,6 +8,6 @@
 | weightDegradeRate | 降级比率：地址在进行权重降级时的降级比率。 | 1/20 |
 | weightRecoverRate | 恢复比率：地址在进行权重恢复时的恢复比率。 | 2倍 |
 | degradeEffective | 降级开关：如果应用打开了这个开关，则会对符合降级的地址进行降级，否则只会进行日志打印。 | false(关闭) |
-| degradeLeastWeight | 降级最小权重：地址权重被降级后的值如果小于这个最小权重，则会以该最小权重作为降级后的值。 | 0 |
+| degradeLeastWeight | 降级最小权重：地址权重被降级后的值如果小于这个最小权重，则会以该最小权重作为降级后的值。 | 1 |
 | degradeMaxIpCount | 降级的最大ip数：同一个服务被降级的ip数不能超过该值。 | 2 |
 | regulationEffective | 全局开关：如果应用打开了这个开关，则会开启整个单点故障自动剔除摘除功能，否则完全不进入该功能的逻辑。 | false(关闭) |
