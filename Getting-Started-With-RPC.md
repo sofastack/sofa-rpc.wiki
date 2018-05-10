@@ -15,7 +15,7 @@
     <groupId>com.alipay.sofa</groupId>
     <artifactId>sofa-rpc-all</artifactId>
     <version>5.3.2</version>
-<dependency>
+</dependency>
 ```
 
 
@@ -57,7 +57,7 @@ public class QuickStartServer {
     public static void main(String[] args) {
         ServerConfig serverConfig = new ServerConfig()
                 .setProtocol("bolt") // 设置一个协议，默认bolt
-                .setPort(9696) // 设置一个端口，默认12200
+                .setPort(12200) // 设置一个端口，默认12200
                 .setDaemon(false); // 非守护线程
 
         ProviderConfig<HelloService> providerConfig = new ProviderConfig<HelloService>()
@@ -86,7 +86,7 @@ public class QuickStartClient {
         ConsumerConfig<HelloService> consumerConfig = new ConsumerConfig<HelloService>()
             .setInterfaceId(HelloService.class.getName()) // 指定接口
             .setProtocol("bolt") // 指定协议
-            .setDirectUrl("bolt://127.0.0.1:9696"); // 指定直连地址
+            .setDirectUrl("bolt://127.0.0.1:12200"); // 指定直连地址
         // 生成代理类
         HelloService helloService = consumerConfig.refer();
         while (true) {
