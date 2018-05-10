@@ -1,13 +1,7 @@
-## 信息
-* [发布历史](./ReleaseNotes)
-* [发展路线 & 任务认领](./RoadMap) ♨️ 
-* [常见问题](./FAQ)
-
-## 指南
-* [快速开始](./GettingStarted)
+* 快速开始
     * [SOFARPC 方式](./Getting-Started-With-RPC)
     * [SOFABoot 方式](./Getting-Started-With-SOFA-Boot)
-* [用户手册](./UserGuide)
+* 用户手册
     * [编程界面](./Programming)
         * [使用 SOFARPC](./Programing-RPC)
         * [使用 SOFABoot](./Programing-SOFA-BOOT)
@@ -32,7 +26,7 @@
         * [方法配置](./Configuration-Method)
         * [预热转发配置](./Configuration-Warmup)
         * [自动故障剔除配置](./Configuration-Fault-Tolerance)
-* [开发者手册](./DeveloperGuide)
+* 开发者手册
     * [如何编译](./How-To-Build)
     * [架构介绍](./Structure-Intro)
     * [调用流程](./Client-Invoke-Flow)
@@ -40,13 +34,13 @@
     * [扩展点设计](./Extension-Loader)
     * [版本发布](./Version-Release)
     * [测试](./Test)
-
-## 交流
-* [参与贡献](./Contributing)
-* [提交Issue](https://github.com/alipay/sofa-rpc/issues/new)
-* [提交PR](https://github.com/alipay/sofa-rpc/compare)
-
-## 其它
+* [发布历史](./ReleaseNotes)
+* [常见问题](./FAQ)
+* [发展路线 & 任务认领](./RoadMap) ♨️ 
+* 交流
+    * [参与贡献](./Contributing)
+    * [提交Issue](https://github.com/alipay/sofa-rpc/issues/new)
+    * [提交PR](https://github.com/alipay/sofa-rpc/compare)
 * [版权说明](./NOTICE)
 
 ![加好友回复"SOFA"进群](./resources/wx_1.png)
