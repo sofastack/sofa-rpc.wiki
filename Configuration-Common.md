@@ -14,8 +14,6 @@
 | register      | 是否注册                | true               | 取决于实现，可能不生效。                                                      |
 | subscribe     | 是否订阅                | true               | 取决于实现，可能不生效。                                                      |
 | proxy         | 代理类型                | javassist          | 还有JDK动态代理                                                             |
-| ~~group~~    | 服务分组                |                    |  不推荐，直接用uniqueId                                                                       |
-| ~~version~~   | 服务版本                |                    |  不推荐，直接用uniqueId                                                                |
 | ref           | 服务接口实现类           |                    |                                                                            |
 | server        | 服务端                  |                    | List，可以一次发到多个服务端                                                  |
 | delay         | 服务延迟发布时间         |                    | 服务延迟                                                                    |
@@ -51,9 +49,7 @@
 | serialization | 序列化协议 | hessian2 |  |
 | register | 是否注册 | true | 取决于实现，可能不生效。 |
 | subscribe | 是否订阅 | true | 取决于实现，可能不生效。 |
-| proxy | 代理类型 | javassist | 还有JDK动态代理 |
-| ~~group~~   | 服务分组 |  |  不推荐，直接用uniqueId  
-| ~~version~~ | 服务版本 |  |  不推荐，直接用uniqueId  
+| proxy | 代理类型 | javassist | 还有JDK动态代理 | 
 | protocol | 调用的协议 | bolt | 目前支持bolt，rest，dubbo |
 | directUrl | 直连地址 |  | 直连后register |
 | generic | 是否泛化调用 | false |  |
