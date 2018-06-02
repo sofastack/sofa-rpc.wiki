@@ -29,6 +29,7 @@
     * [调用流程](./Client-Invoke-Flow)
     * [基础模型](./Common-Model)
     * [扩展点设计](./Extension-Loader)
+        * [注册中心扩展](./Registry-Extension-Guide)
     * [版本发布](./Version-Release)
     * [测试](./Test)
 * [发布历史](./ReleaseNotes)
