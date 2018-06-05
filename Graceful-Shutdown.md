@@ -1,19 +1,18 @@
 ## 优雅关闭
 
-优雅关闭,包括两部分,一个是 RPC 框架作为客户端,一个是 RPC 框架作为服务端
-
+优雅关闭，包括两部分，一个是 RPC 框架作为客户端，一个是 RPC 框架作为服务端。
 
 
 ### 作为服务端
 
-作为服务端的时候, RPC 框架在关闭的时候,不应该直接暴力关闭,在 RPC 框架中
+作为服务端的时候，RPC 框架在关闭时，不应该直接暴力关闭。在 RPC 框架中
 
 ```java
 com.alipay.sofa.rpc.context.RpcRuntimeContext
 
 ```
 
-在静态初始化块中,添加了一个 shutdownHook
+在静态初始化块中，添加了一个 ShutdownHook
 
 ```java
   // 增加jvm关闭事件
@@ -31,13 +30,13 @@ com.alipay.sofa.rpc.context.RpcRuntimeContext
 ```
 
 
-这个 shutdownHook 是 当发布平台/用户执行
+这个 ShutdownHook 的作用是当发布平台/用户执行
 
 ```bash
 kill pid
 ```
 
-的时候,会先执行.在销毁操作中,RPC 框架会 先从注册中心取消服务注册.关闭端口等.
+的时候，会先执行 ShutdownHook 中的逻辑。在销毁操作中，RPC 框架会先执行向注册中心取消服务注册、关闭服务端口等动作。
 
 
 ```java
@@ -86,13 +85,13 @@ private static void destroy(boolean active) {
         RpcCacheManager.clearAll();
         RpcRunningState.setShuttingDown(false);
         if (LOGGER.isWarnEnabled()) {
-            LOGGER.warn("SOFA RPC Framework has been release all resources {}...",
+            LOGGER.warn("SOFA RPC Framework has been release all resources {}..."，
                 active ? "actively " : "");
         }
     }
 ```
 
-其中以 bolt 为例,关闭端口并不是一个立刻的动作
+其中以 bolt 为例，关闭端口并不是一个立刻执行的动作
 
 ```java
  @Override
@@ -107,8 +106,8 @@ private static void destroy(boolean active) {
             if (count.get() > 0 || bizThreadPool.getQueue().size() > 0) {
                 long start = RpcRuntimeContext.now();
                 if (LOGGER.isInfoEnabled()) {
-                    LOGGER.info("There are {} call in processing and {} call in queue, wait {} ms to end",
-                        count, bizThreadPool.getQueue().size(), stopTimeout);
+                    LOGGER.info("There are {} call in processing and {} call in queue， wait {} ms to end"，
+                        count， bizThreadPool.getQueue().size()， stopTimeout);
                 }
                 while ((count.get() > 0 || bizThreadPool.getQueue().size() > 0)
                     && RpcRuntimeContext.now() - start < stopTimeout) { // 等待返回结果
@@ -126,12 +125,12 @@ private static void destroy(boolean active) {
     }
 ```
 
-而是会判断当前服务端上面的连接和队列的任务,来缓慢关闭.
+而是会判断当前服务端上面的连接和队列的任务，先处理完队列中的任务，再缓慢关闭。
 
 
 ### 作为客户端
 
-作为客户端.实际上就是 Cluster 的关闭,关闭调用的服务这一步,可以查看下
+作为客户端。实际上就是 Cluster 的关闭，关闭调用的服务这一步，可以查看下
 
 ```java
 com.alipay.sofa.rpc.client.AbstractCluster
@@ -150,7 +149,7 @@ com.alipay.sofa.rpc.client.AbstractCluster
             if (count > 0) { // 有正在调用的请求
                 long start = RpcRuntimeContext.now();
                 if (LOGGER.isWarnEnabled()) {
-                    LOGGER.warn("There are {} outstanding call in client, will close transports util return",
+                    LOGGER.warn("There are {} outstanding call in client， will close transports util return",
                         count);
                 }
                 while (countOfInvoke.get() > 0 && RpcRuntimeContext.now() - start < timeout) { // 等待返回结果
@@ -168,10 +167,10 @@ com.alipay.sofa.rpc.client.AbstractCluster
     }
 ```
 
-这里面也会逐步将正在调用的请求处理完成才会下线.
+这里面也会逐步将正在调用的请求处理完成才会下线。
 
 
 ## 最佳实践
 
-可以看到,优雅关闭是需要和发布平台联动的.如果强制 kill, 那么任何优雅关闭的方案都不会生效.后续我们会考虑在 SOFABoot 层面提供一个
-统一的 API, 来给发布平台调用.而不是依赖 hook 的逻辑.
+可以看到，优雅关闭是需要和发布平台联动的。如果强制 kill， 那么任何优雅关闭的方案都不会生效。后续我们会考虑在 SOFABoot 层面提供一个
+统一的 API， 来给发布平台调用。而不是依赖 hook 的逻辑。
