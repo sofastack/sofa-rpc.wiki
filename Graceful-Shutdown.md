@@ -85,7 +85,7 @@ private static void destroy(boolean active) {
         RpcCacheManager.clearAll();
         RpcRunningState.setShuttingDown(false);
         if (LOGGER.isWarnEnabled()) {
-            LOGGER.warn("SOFA RPC Framework has been release all resources {}..."，
+            LOGGER.warn("SOFA RPC Framework has been release all resources {}...",
                 active ? "actively " : "");
         }
     }
@@ -106,8 +106,8 @@ private static void destroy(boolean active) {
             if (count.get() > 0 || bizThreadPool.getQueue().size() > 0) {
                 long start = RpcRuntimeContext.now();
                 if (LOGGER.isInfoEnabled()) {
-                    LOGGER.info("There are {} call in processing and {} call in queue， wait {} ms to end"，
-                        count， bizThreadPool.getQueue().size()， stopTimeout);
+                    LOGGER.info("There are {} call in processing and {} call in queue, wait {} ms to end",
+                        count, bizThreadPool.getQueue().size(), stopTimeout);
                 }
                 while ((count.get() > 0 || bizThreadPool.getQueue().size() > 0)
                     && RpcRuntimeContext.now() - start < stopTimeout) { // 等待返回结果
@@ -149,7 +149,7 @@ com.alipay.sofa.rpc.client.AbstractCluster
             if (count > 0) { // 有正在调用的请求
                 long start = RpcRuntimeContext.now();
                 if (LOGGER.isWarnEnabled()) {
-                    LOGGER.warn("There are {} outstanding call in client， will close transports util return",
+                    LOGGER.warn("There are {} outstanding call in client, will close transports util return",
                         count);
                 }
                 while (countOfInvoke.get() > 0 && RpcRuntimeContext.now() - start < timeout) { // 等待返回结果
