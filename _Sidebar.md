@@ -22,7 +22,6 @@
         * [自动故障剔除](./Fault-Tolerance)
     * [配置参考手册](./Configuration)
         * [发布订阅配置](./Configuration-Common)
-        * [预热转发配置](./Configuration-Warmup)
         * [自动故障剔除配置](./Configuration-Fault-Tolerance)
 * 开发者手册
     * [如何编译](./How-To-Build)
