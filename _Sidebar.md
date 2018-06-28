@@ -8,6 +8,7 @@
     * [基本特性](./Features)
         * [服务发布/服务引用](./Publish-And-Reference)
         * [注解服务发布与引用](./Annotation-Usage)
+        * [注册中心使用](./Registry-Usage.md)
         * [直连调用](./Peer-To-Peer)
         * [调用方式](./Invoke-Type)
         * [泛化调用](./Generic-Invoke)
