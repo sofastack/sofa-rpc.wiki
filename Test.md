@@ -13,6 +13,8 @@
 关闭了以下默认开启项目：  
 `-Dcontext.attachment.enable=false -Dserialize.blacklist.enable=false -Ddefault.tracer= -Dlogger.impl=com.alipay.sofa.rpc.log.SLF4JLoggerImpl -Dmultiple.classloader.enable=false -Devent.bus.enable=false`
 
+
+### BOLT+Hessian
 我们对 BOLT+hessian 进行了压测。
 
 服务端：4C8G 虚拟机，千M网络，jdk1.8.0_111；
@@ -27,4 +29,5 @@
 | bolt+hessian | 1K String | 1K String | 直接返回 | 40000 | 15.78 | 
 | bolt+hessian | 1K String | 1K String | 直接返回 | 50000(接近极限,错误率0.3%） | 26.51 |
 
+### REST
 对 REST 的压测数据,极限情况下,服务端平均达到15000tps,成功率100%,其中99%的请求在4ms内响应完成.,
