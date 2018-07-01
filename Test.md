@@ -26,3 +26,5 @@
 | bolt+hessian | 1K String | 1K String | 直接返回 | 30000 | 7.32 |
 | bolt+hessian | 1K String | 1K String | 直接返回 | 40000 | 15.78 | 
 | bolt+hessian | 1K String | 1K String | 直接返回 | 50000(接近极限,错误率0.3%） | 26.51 |
+
+对 REST 的压测数据,极限情况下,服务端平均达到15000tps,成功率100%,其中99%的请求在4ms内响应完成.,
