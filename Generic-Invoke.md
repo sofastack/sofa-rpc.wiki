@@ -20,7 +20,7 @@ genericObject.putField("num", 222);
 
 GenericObject result = (GenericObject) testService.$genericInvoke("echoObj",
                     new String[] { "com.alipay.sofa.rpc.invoke.generic.TestObj" },
-                    new Object[] { param });
+                    new Object[] { genericObject });
 
 String str = result.getField("str");
 String num = result.getField("num");
