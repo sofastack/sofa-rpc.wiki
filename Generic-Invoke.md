@@ -13,7 +13,7 @@ String result = (String) testService.$invoke("sayHello", new String[] { "java.la
 
 如果参数或者返回结果在客户端也需要泛化表示。可以通过 GenericObject 来实现。
 ```java
-GenericObject param = new GenericObject("com.alipay.sofa.rpc.invoke.generic.TestObj");
+GenericObject genericObject = new GenericObject("com.alipay.sofa.rpc.invoke.generic.TestObj");
               
 genericObject.putField("str", "xxxx");
 genericObject.putField("num", 222);
