@@ -72,4 +72,6 @@ public class ConsumerClass {
 	  
       // 2.4 进行调用，参数类型是数组类型
       String[] result = (String[]) proxy.$genericInvoke("hello", new String[]{new String[0].getClass().getName()}, new Object[]{ new String[]{"args"} });
+   }
+}
 ```
